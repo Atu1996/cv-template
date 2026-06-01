@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trương Văn Cảnh - .NET Developer CV</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Premium Control Bar (hidden during printing) -->
+    <header class="control-bar">
+      <div class="control-brand">
+        <span class="control-logo">📄</span>
+        <div>
+          <h1>CV Builder & Preview</h1>
+          <p>Click any text to edit. Changes save automatically.</p>
+        </div>
+      </div>
+      
+      <!-- Theme Selection -->
+      <div class="control-themes">
+        <span class="theme-label">Palette:</span>
+        <button class="theme-btn theme-blue active" data-theme="blue" title="Blue & Gray"></button>
+        <button class="theme-btn theme-green" data-theme="green" title="Emerald & Mint"></button>
+        <button class="theme-btn theme-burgundy" data-theme="burgundy" title="Burgundy & Blush"></button>
+        <button class="theme-btn theme-charcoal" data-theme="charcoal" title="Charcoal & Silver"></button>
+      </div>
+
+      <div class="control-actions">
+        <button id="toggle-edit" class="btn btn-secondary active">
+          <span class="icon">✏️</span> Edit Mode: ON
+        </button>
+        <button id="btn-print" class="btn btn-primary">
+          <span class="icon">🖨️</span> Print / Save PDF
+        </button>
+        <button id="btn-reset" class="btn btn-danger" title="Reset all changes to default">
+          Reset
+        </button>
+      </div>
+    </header>
+
+    <!-- App Container holding A4 Pages -->
+    <main class="app-container">
+      
+      <!-- PAGE 1: Profile, Contact, Edu, Soft Skills, Professional Summary -->
+      <div class="cv-paper page-1" id="cv-page-1">
+        <!-- LEFT COLUMN -->
+        <aside class="cv-left">
+          <!-- Profile Section -->
+          <div class="profile-container">
+            <div class="profile-avatar" id="avatar-clickable" title="Click to upload new photo">
+              <img id="avatar-img" src="/profile_avatar.png" alt="Profile Photo" />
+              <div class="avatar-overlay">
+                <span>📸 Upload</span>
+              </div>
+            </div>
+            <input type="file" id="avatar-input" accept="image/*" style="display: none;" />
+          </div>
+
+          <!-- Contact Section -->
+          <section class="left-section" data-section-id="section-contact">
+            <button class="delete-section-btn" title="Delete section">×</button>
+            <h2 class="left-title">CONTACT</h2>
+            <ul class="contact-list editable-container" data-key="contact-list-container">
+              <li>
+                <span class="contact-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                </span>
+                <span class="editable" contenteditable="true">May 20, 1997</span>
+                <button class="delete-item-btn" title="Delete item">×</button>
+              </li>
+              <li>
+                <span class="contact-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                </span>
+                <span class="editable" contenteditable="true">0359 657 603</span>
+                <button class="delete-item-btn" title="Delete item">×</button>
+              </li>
+              <li>
+                <span class="contact-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </span>
+                <span class="editable" contenteditable="true">truongvancanhdtu@gmail.com</span>
+                <button class="delete-item-btn" title="Delete item">×</button>
+              </li>
+              <li>
+                <span class="contact-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                </span>
+                <span class="editable" contenteditable="true">Canh Truong</span>
+                <button class="delete-item-btn" title="Delete item">×</button>
+              </li>
+              <li>
+                <span class="contact-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </span>
+                <span class="editable" contenteditable="true">Da Nang, Viet Nam</span>
+                <button class="delete-item-btn" title="Delete item">×</button>
+              </li>
+            </ul>
+            <button class="add-item-btn" data-target="contact-list-container">+ Add Contact Info</button>
+          </section>
+
+          <!-- Education Section -->
+          <section class="left-section" data-section-id="section-education">
+            <button class="delete-section-btn" title="Delete section">×</button>
+            <h2 class="left-title">EDUCATION</h2>
+            <div class="education-container editable-container" data-key="education-container">
+              <div class="edu-item">
+                <p class="edu-school-name"><strong class="editable" contenteditable="true">Duy Tan University</strong></p>
+                <p class="edu-degree-name"><span class="editable" contenteditable="true">SOFTWARE ENGINEER</span></p>
+                <p class="edu-date-span"><span class="editable" contenteditable="true">2015 - 2019</span></p>
+                <button class="delete-item-btn" title="Delete item">×</button>
+              </div>
+            </div>
+            <button class="add-item-btn" data-target="education-container">+ Add Education</button>
+          </section>
+
+          <!-- Soft Skills Section -->
+          <section class="left-section" data-section-id="section-soft-skills">
+            <button class="delete-section-btn" title="Delete section">×</button>
+            <h2 class="left-title">SOFT SKILLS</h2>
+            <ul class="skills-list editable-container" data-key="soft-skills-container">
+              <li>
+                <span class="editable" contenteditable="true">Ability to work in teams and under high pressure</span>
+                <button class="delete-item-btn" title="Delete item">×</button>
+              </li>
+              <li>
+                <span class="editable" contenteditable="true">Proactive and effective self-learning and research</span>
+                <button class="delete-item-btn" title="Delete item">×</button>
+              </li>
+              <li>
+                <span class="editable" contenteditable="true">Familiar with working in an Agile environment</span>
+                <button class="delete-item-btn" title="Delete item">×</button>
+              </li>
+              <li>
+                <span class="editable" contenteditable="true">Good teamwork and time management</span>
+                <button class="delete-item-btn" title="Delete item">×</button>
+              </li>
+            </ul>
+            <button class="add-item-btn" data-target="soft-skills-container">+ Add Soft Skill</button>
+          </section>
+        </aside>
+
+        <!-- RIGHT COLUMN -->
+        <article class="cv-right">
+          <!-- Header Area -->
+          <header class="right-header">
+            <h1 class="cv-name"><span class="editable" data-key="cv-name" contenteditable="true">TRƯƠNG VĂN CẢNH</span></h1>
+            <p class="cv-title"><span class="editable" data-key="cv-title" contenteditable="true">.NET DEVELOPER</span></p>
+          </header>
+
+          <div class="right-body">
+            <!-- Profile Summary Section -->
+            <section class="right-section" data-section-id="section-objective">
+              <button class="delete-section-btn" title="Delete section">×</button>
+              <h2 class="right-title">
+                <span class="section-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </span>
+                CAREER OBJECTIVE
+              </h2>
+              <div class="profile-text editable" data-key="profile-text" contenteditable="true">
+                As a skilled .NET developer with 4 years of experience, my objective is to leverage my expertise and contribute to a dynamic technology firm. I am committed to delivering high-quality software solutions, utilizing my strong knowledge of .NET frameworks. With a focus on continuous learning and staying updated with technologies, I aim to enhance my skills and become an invaluable asset to the organization's development team.
+              </div>
+            </section>
+
+            <!-- Professional Summary Section -->
+            <section class="right-section" data-section-id="section-summary">
+              <button class="delete-section-btn" title="Delete section">×</button>
+              <h2 class="right-title">
+                <span class="section-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="6" x2="20" y2="6"></line><line x1="9" y1="12" x2="20" y2="12"></line><line x1="9" y1="18" x2="20" y2="18"></line><line x1="5" y1="6" x2="5" y2="6.01"></line><line x1="5" y1="12" x2="5" y2="12.01"></line><line x1="5" y1="18" x2="5" y2="18.01"></line></svg>
+                </span>
+                PROFESSIONAL SUMMARY
+              </h2>
+              <ul class="job-desc" style="padding-left: 15px;">
+                <li class="editable" data-key="summary-bullet-1" contenteditable="true">4+ years of experience in developing based on the .NET platform, such as MVC, .NET Core, ASP.NET Core.</li>
+                <li class="editable" data-key="summary-bullet-2" contenteditable="true">2+ years of working directly with clients from the USA.</li>
+                <li class="editable" data-key="summary-bullet-3" contenteditable="true">Good knowledge of SOLID principles and experience in implementing design patterns such as Unit of Work, Strategy, Singleton, Factory, etc.</li>
+                <li class="editable" data-key="summary-bullet-4" contenteditable="true">Basic knowledge of Azure Cloud services: Azure Functions, App Service, Service Bus, etc.</li>
+                <li class="editable" data-key="summary-bullet-5" contenteditable="true">Capable of analyzing business requirements and delivering end-to-end applications.</li>
+                <li class="editable" data-key="summary-bullet-6" contenteditable="true">Adheres to coding best practices, design patterns, and coding conventions.</li>
+                <li class="editable" data-key="summary-bullet-7" contenteditable="true">Strong problem-solving and troubleshooting skills, allowing for efficient debugging and resolution of complex issues.</li>
+              </ul>
+            </section>
+          </div>
+        </article>
+      </div>
+
+      <!-- PAGE 2: Technical Skills, Projects (Suruchi, AI Gateway, Beahub Agent) -->
+      <div class="cv-paper page-2" id="cv-page-2">
+        <!-- LEFT COLUMN -->
+        <aside class="cv-left subpage">
+          <!-- Skills Section -->
+          <section class="left-section" data-section-id="section-tech-skills">
+            <button class="delete-section-btn" title="Delete section">×</button>
+            <h2 class="left-title">TECHNICAL SKILLS</h2>
+            <div class="tech-skills-container editable-container" data-key="tech-skills-container">
+              
+              <div class="skill-category" style="margin-bottom: 12px;">
+                <p style="font-weight: 700; font-size: 9.5pt; text-decoration: underline; display: inline-block;" class="editable" contenteditable="true">ASP.NET</p>
+                <button class="delete-item-btn">×</button>
+                <ul class="skills-list" style="padding-left: 12px; margin-top: 4px;">
+                  <li>
+                    <span class="editable" contenteditable="true">Experience in .Net Core, Rest API, Entity Framework and Dapper</span>
+                    <button class="delete-item-btn" title="Delete item">×</button>
+                  </li>
+                  <li>
+                    <span class="editable" contenteditable="true">Design patterns (Factory, Strategy, Singleton) & SOLID</span>
+                    <button class="delete-item-btn" title="Delete item">×</button>
+                  </li>
+                  <li>
+                    <span class="editable" contenteditable="true">Unit testing: NUnit, XUnit</span>
+                    <button class="delete-item-btn" title="Delete item">×</button>
+                  </li>
+                </ul>
+                <button class="add-subitem-btn" style="font-size: 8pt; background: transparent; border: 1px dashed var(--border-color); padding: 2px 6px; margin-top: 4px; cursor: pointer; border-radius: 3px;">+ Add detail</button>
+              </div>
+
+              <div class="skill-category" style="margin-bottom: 12px;">
+                <p style="font-weight: 700; font-size: 9.5pt; text-decoration: underline; display: inline-block;" class="editable" contenteditable="true">REACT JS</p>
+                <button class="delete-item-btn">×</button>
+                <ul class="skills-list" style="padding-left: 12px; margin-top: 4px;">
+                  <li>
+                    <span class="editable" contenteditable="true">Class/Hook Components, State, Props, Lifecycle</span>
+                    <button class="delete-item-btn" title="Delete item">×</button>
+                  </li>
+                </ul>
+                <button class="add-subitem-btn" style="font-size: 8pt; background: transparent; border: 1px dashed var(--border-color); padding: 2px 6px; margin-top: 4px; cursor: pointer; border-radius: 3px;">+ Add detail</button>
+              </div>
+
+              <div class="skill-category" style="margin-bottom: 12px;">
+                <p style="font-weight: 700; font-size: 9.5pt; text-decoration: underline; display: inline-block;" class="editable" contenteditable="true">FRONT END</p>
+                <button class="delete-item-btn">×</button>
+                <ul class="skills-list" style="padding-left: 12px; margin-top: 4px;">
+                  <li>
+                    <span class="editable" contenteditable="true">HTML, CSS, Javascript</span>
+                    <button class="delete-item-btn" title="Delete item">×</button>
+                  </li>
+                </ul>
+                <button class="add-subitem-btn" style="font-size: 8pt; background: transparent; border: 1px dashed var(--border-color); padding: 2px 6px; margin-top: 4px; cursor: pointer; border-radius: 3px;">+ Add detail</button>
+              </div>
+
+              <div class="skill-category" style="margin-bottom: 12px;">
+                <p style="font-weight: 700; font-size: 9.5pt; text-decoration: underline; display: inline-block;" class="editable" contenteditable="true">DATABASE</p>
+                <button class="delete-item-btn">×</button>
+                <ul class="skills-list" style="padding-left: 12px; margin-top: 4px;">
+                  <li>
+                    <span class="editable" contenteditable="true">SQL Server: database design, draw diagrams</span>
+                    <button class="delete-item-btn" title="Delete item">×</button>
+                  </li>
+                </ul>
+                <button class="add-subitem-btn" style="font-size: 8pt; background: transparent; border: 1px dashed var(--border-color); padding: 2px 6px; margin-top: 4px; cursor: pointer; border-radius: 3px;">+ Add detail</button>
+              </div>
+
+              <div class="skill-category" style="margin-bottom: 12px;">
+                <p style="font-weight: 700; font-size: 9.5pt; text-decoration: underline; display: inline-block;" class="editable" contenteditable="true">AZURE CLOUD</p>
+                <button class="delete-item-btn">×</button>
+                <ul class="skills-list" style="padding-left: 12px; margin-top: 4px;">
+                  <li>
+                    <span class="editable" contenteditable="true">Azure Function, ServiceBus, Blob Storage</span>
+                    <button class="delete-item-btn" title="Delete item">×</button>
+                  </li>
+                </ul>
+                <button class="add-subitem-btn" style="font-size: 8pt; background: transparent; border: 1px dashed var(--border-color); padding: 2px 6px; margin-top: 4px; cursor: pointer; border-radius: 3px;">+ Add detail</button>
+              </div>
+
+            </div>
+            <button class="add-item-btn" data-target="tech-skills-container">+ Add Skill Category</button>
+          </section>
+        </aside>
+
+        <!-- RIGHT COLUMN -->
+        <article class="cv-right">
+          <!-- Header Area -->
+          <header class="right-header subpage">
+            <h1 class="cv-name-sub"><span class="editable" data-key="cv-name-p2" contenteditable="true">TRƯƠNG VĂN CẢNH</span></h1>
+            <p class="cv-title-sub"><span class="editable" data-key="cv-title-p2" contenteditable="true">PROJECTS (1 / 3)</span></p>
+          </header>
+
+          <div class="right-body">
+            <!-- Projects Section -->
+            <section class="right-section">
+              <div class="timeline editable-container" data-key="projects-timeline-p2">
+                
+                <!-- Project 1: Suruchi Theme -->
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-header">
+                      <h3 class="job-company editable" contenteditable="true">SURUCHI THEME</h3>
+                      <span class="job-date editable" contenteditable="true">JAN 2025 - PRESENT</span>
+                    </div>
+                    <p class="job-role editable" contenteditable="true">Full Stack Software Developer</p>
+                    
+                    <div class="project-details" style="font-size: 9pt; margin: 4px 0; color: var(--text-secondary);">
+                      <strong>Client:</strong> <span class="editable" contenteditable="true">Product</span> | 
+                      <strong>Team Size:</strong> <span class="editable" contenteditable="true">7</span>
+                    </div>
+                    
+                    <p class="project-description" style="font-size: 9.5pt; margin-bottom: 5px; text-align: justify;">
+                      <strong>Description:</strong> <span class="editable" contenteditable="true">Product is developed to help customers create their own template, connect to social network such as Facebook, Pinterest,...</span>
+                    </p>
+                    
+                    <p class="project-tech" style="font-size: 9.5pt; margin-bottom: 6px;">
+                      <strong>Technologies:</strong> <span class="editable" contenteditable="true">.Net 8, Microservice, Redis Cache, React JS, CQRS</span>
+                    </p>
+                    
+                    <strong>Responsibilities:</strong>
+                    <ul class="job-desc" style="padding-left: 15px; margin-top: 2px;">
+                      <li class="editable" contenteditable="true">Implement new features, write unit test, fix bugs.</li>
+                    </ul>
+                    <button class="add-responsibility-btn" style="font-size: 8pt; background: transparent; border: 1px dashed var(--border-color); padding: 2px 6px; margin-top: 4px; cursor: pointer; border-radius: 3px;">+ Add Responsibility</button>
+                  </div>
+                  <button class="delete-item-btn" title="Delete project">×</button>
+                </div>
+
+                <!-- Project 2: AI Gateway -->
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-header">
+                      <h3 class="job-company editable" contenteditable="true">AI GATEWAY</h3>
+                      <span class="job-date editable" contenteditable="true">AUG 2024 - JAN 2025</span>
+                    </div>
+                    <p class="job-role editable" contenteditable="true">Senior Backend Developer</p>
+                    
+                    <div class="project-details" style="font-size: 9pt; margin: 4px 0; color: var(--text-secondary);">
+                      <strong>Client:</strong> <span class="editable" contenteditable="true">Enterprise Solution</span> | 
+                      <strong>Team Size:</strong> <span class="editable" contenteditable="true">5</span>
+                    </div>
+                    
+                    <p class="project-description" style="font-size: 9.5pt; margin-bottom: 5px; text-align: justify;">
+                      <strong>Description:</strong> <span class="editable" contenteditable="true">Developed a high-performance, centralized API Gateway designed to enable client applications to securely communicate with a central AI core. Implemented subscription-based authorization that dynamically routes calls to specific AI agents (e.g. Chatbot, Posture Analysis, Video Analyzer) based on the active client license tier.</span>
+                    </p>
+                    
+                    <p class="project-tech" style="font-size: 9.5pt; margin-bottom: 6px;">
+                      <strong>Technologies:</strong> <span class="editable" contenteditable="true">.Net 8, PostgreSQL, Ocelot Gateway, JWT Auth, EF Core, Webhooks, Docker, Redis</span>
+                    </p>
+                    
+                    <strong>Responsibilities:</strong>
+                    <ul class="job-desc" style="padding-left: 15px; margin-top: 2px;">
+                      <li class="editable" contenteditable="true">Designed and implemented core routing rules and subscription validation filters within the gateway.</li>
+                      <li class="editable" contenteditable="true">Developed reliable webhook pipeline to push asynchronous AI core processing updates back to client servers.</li>
+                      <li class="editable" contenteditable="true">Optimized PostgreSQL database schemas and indexing to handle high rate of concurrent routing requests.</li>
+                    </ul>
+                    <button class="add-responsibility-btn" style="font-size: 8pt; background: transparent; border: 1px dashed var(--border-color); padding: 2px 6px; margin-top: 4px; cursor: pointer; border-radius: 3px;">+ Add Responsibility</button>
+                  </div>
+                  <button class="delete-item-btn" title="Delete project">×</button>
+                </div>
+
+                <!-- Project 3: Beahub Agent & Admin Site -->
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-header">
+                      <h3 class="job-company editable" contenteditable="true">BEAHUB - AGENT SITE & ADMIN SITE</h3>
+                      <span class="job-date editable" contenteditable="true">MAY 2024 - DEC 2024</span>
+                    </div>
+                    <p class="job-role editable" contenteditable="true">Full Stack Software Developer</p>
+                    
+                    <div class="project-details" style="font-size: 9pt; margin: 4px 0; color: var(--text-secondary);">
+                      <strong>Client:</strong> <span class="editable" contenteditable="true">Product</span> | 
+                      <strong>Team Size:</strong> <span class="editable" contenteditable="true">8</span>
+                    </div>
+                    
+                    <p class="project-description" style="font-size: 9.5pt; margin-bottom: 5px; text-align: justify;">
+                      <strong>Description:</strong> <span class="editable" contenteditable="true">Built scheduling, service management, and subscription portals. Enabled salon/spa service agents to manage booking appointments, handle active subscriptions, and facilitated platform admins to control platform-wide billing and user registrations.</span>
+                    </p>
+                    
+                    <p class="project-tech" style="font-size: 9.5pt; margin-bottom: 6px;">
+                      <strong>Technologies:</strong> <span class="editable" contenteditable="true">React JS, Ant Design, Redux Toolkit, Node.js, WebSockets, RESTful API</span>
+                    </p>
+                    
+                    <strong>Responsibilities:</strong>
+                    <ul class="job-desc" style="padding-left: 15px; margin-top: 2px;">
+                      <li class="editable" contenteditable="true">Designed and built responsive appointment calendars and subscription purchase flows using React JS and Ant Design.</li>
+                      <li class="editable" contenteditable="true">Integrated WebSockets to provide real-time notification alerts and prevent overlapping slot bookings.</li>
+                      <li class="editable" contenteditable="true">Collaborated closely with API developers to ensure seamless front-end page integrations.</li>
+                    </ul>
+                    <button class="add-responsibility-btn" style="font-size: 8pt; background: transparent; border: 1px dashed var(--border-color); padding: 2px 6px; margin-top: 4px; cursor: pointer; border-radius: 3px;">+ Add Responsibility</button>
+                  </div>
+                  <button class="delete-item-btn" title="Delete project">×</button>
+                </div>
+
+              </div>
+              <button class="add-item-btn" data-target="projects-timeline-p2">+ Add Project</button>
+            </section>
+          </div>
+        </article>
+      </div>
+
+      <!-- PAGE 3: Languages, Projects (Beahub Multisite, Levvia) -->
+      <div class="cv-paper page-3" id="cv-page-3">
+        <!-- LEFT COLUMN -->
+        <aside class="cv-left subpage">
+          <!-- Foreign Languages Section -->
+          <section class="left-section" data-section-id="section-languages">
+            <button class="delete-section-btn" title="Delete section">×</button>
+            <h2 class="left-title">LANGUAGES</h2>
+            <ul class="skills-list editable-container" data-key="languages-container">
+              <li>
+                <span class="editable" contenteditable="true">Effective verbal English in video conference and face-to-face communication.</span>
+                <button class="delete-item-btn" title="Delete item">×</button>
+              </li>
+              <li>
+                <span class="editable" contenteditable="true">Good English Reading and Writing skills.</span>
+                <button class="delete-item-btn" title="Delete item">×</button>
+              </li>
+            </ul>
+            <button class="add-item-btn" data-target="languages-container">+ Add Language Info</button>
+          </section>
+        </aside>
+
+        <!-- RIGHT COLUMN -->
+        <article class="cv-right">
+          <!-- Header Area -->
+          <header class="right-header subpage">
+            <h1 class="cv-name-sub"><span class="editable" data-key="cv-name-p3" contenteditable="true">TRƯƠNG VĂN CẢNH</span></h1>
+            <p class="cv-title-sub"><span class="editable" data-key="cv-title-p3" contenteditable="true">PROJECTS (2 / 3)</span></p>
+          </header>
+
+          <div class="right-body">
+            <!-- Projects Section -->
+            <section class="right-section">
+              <div class="timeline editable-container" data-key="projects-timeline-p3">
+                
+                <!-- Project 4: Beahub Multisite -->
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-header">
+                      <h3 class="job-company editable" contenteditable="true">BEAHUB MULTISITE</h3>
+                      <span class="job-date editable" contenteditable="true">JAN 2024 - JUN 2024</span>
+                    </div>
+                    <p class="job-role editable" contenteditable="true">Backend Software Developer</p>
+                    
+                    <div class="project-details" style="font-size: 9pt; margin: 4px 0; color: var(--text-secondary);">
+                      <strong>Client:</strong> <span class="editable" contenteditable="true">Product</span> | 
+                      <strong>Team Size:</strong> <span class="editable" contenteditable="true">6</span>
+                    </div>
+                    
+                    <p class="project-description" style="font-size: 9.5pt; margin-bottom: 5px; text-align: justify;">
+                      <strong>Description:</strong> <span class="editable" contenteditable="true">Developed a multi-tenant content management system and business portal. Built the central codebase to host and render dynamic tenant sites with unique custom branding, domains, and localization configurations from a unified hosting engine.</span>
+                    </p>
+                    
+                    <p class="project-tech" style="font-size: 9.5pt; margin-bottom: 6px;">
+                      <strong>Technologies:</strong> <span class="editable" contenteditable="true">Umbraco 11, .Net 7, CapRover, Docker, GitHub Actions CI/CD, MS SQL Server</span>
+                    </p>
+                    
+                    <strong>Responsibilities:</strong>
+                    <ul class="job-desc" style="padding-left: 15px; margin-top: 2px;">
+                      <li class="editable" contenteditable="true">Implemented multi-tenant domain mapping and custom route resolving rules using Umbraco 11 CMS engine.</li>
+                      <li class="editable" contenteditable="true">Created custom macro components and controllers to allow page layout reusability across tenant sites.</li>
+                      <li class="editable" contenteditable="true">Deployed the system in docker containers on CapRover and automated the CI/CD pipeline using GitHub Actions.</li>
+                    </ul>
+                    <button class="add-responsibility-btn" style="font-size: 8pt; background: transparent; border: 1px dashed var(--border-color); padding: 2px 6px; margin-top: 4px; cursor: pointer; border-radius: 3px;">+ Add Responsibility</button>
+                  </div>
+                  <button class="delete-item-btn" title="Delete project">×</button>
+                </div>
+
+                <!-- Project 5: Levvia / Comercial -->
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-header">
+                      <h3 class="job-company editable" contenteditable="true">LEVVIA / COMERCIAL</h3>
+                      <span class="job-date editable" contenteditable="true">APR 2022 - DEC 2024</span>
+                    </div>
+                    <p class="job-role editable" contenteditable="true">Full Stack Software Developer</p>
+                    
+                    <div class="project-details" style="font-size: 9pt; margin: 4px 0; color: var(--text-secondary);">
+                      <strong>Client:</strong> <span class="editable" contenteditable="true">Auvenir</span> | 
+                      <strong>Team Size:</strong> <span class="editable" contenteditable="true">300+</span>
+                    </div>
+                    
+                    <p class="project-description" style="font-size: 9.5pt; margin-bottom: 5px; text-align: justify;">
+                      <strong>Description:</strong> <span class="editable" contenteditable="true">Product is developed to give a tool, guidance and data persistence needed to simplify an engagement in audit area.</span>
+                    </p>
+                    
+                    <p class="project-tech" style="font-size: 9.5pt; margin-bottom: 6px;">
+                      <strong>Technologies:</strong> <span class="editable" contenteditable="true">.Net 6, Azure Function, Microservice, Redis Cache, Service bus, React JS</span>
+                    </p>
+                    
+                    <strong>Responsibilities:</strong>
+                    <ul class="job-desc" style="padding-left: 15px; margin-top: 2px;">
+                      <li class="editable" contenteditable="true">Implement new features, write unit tests, and fix bugs.</li>
+                      <li class="editable" contenteditable="true">Create stored procedures and design database components.</li>
+                      <li class="editable" contenteditable="true">Tune application performance using Performance Profiler, Postman, and dotTrace.</li>
+                    </ul>
+                    <button class="add-responsibility-btn" style="font-size: 8pt; background: transparent; border: 1px dashed var(--border-color); padding: 2px 6px; margin-top: 4px; cursor: pointer; border-radius: 3px;">+ Add Responsibility</button>
+                  </div>
+                  <button class="delete-item-btn" title="Delete project">×</button>
+                </div>
+
+              </div>
+              <button class="add-item-btn" data-target="projects-timeline-p3">+ Add Project</button>
+            </section>
+          </div>
+        </article>
+      </div>
+
+      <!-- PAGE 4: Activities, Projects (BSMT, LMS, Let's Toeic) -->
+      <div class="cv-paper page-4" id="cv-page-4">
+        <!-- LEFT COLUMN -->
+        <aside class="cv-left subpage">
+          <!-- Social Activities Section -->
+          <section class="left-section" data-section-id="section-activities">
+            <button class="delete-section-btn" title="Delete section">×</button>
+            <h2 class="left-title">ACTIVITIES</h2>
+            <ul class="skills-list editable-container" data-key="activities-container">
+              <li>
+                <span class="editable" contenteditable="true">Volunteer supporting humanitarian blood donation.</span>
+                <button class="delete-item-btn" title="Delete item">×</button>
+              </li>
+              <li>
+                <span class="editable" contenteditable="true">Joined volunteer activities to help upland people.</span>
+                <button class="delete-item-btn" title="Delete item">×</button>
+              </li>
+            </ul>
+            <button class="add-item-btn" data-target="activities-container">+ Add Activity</button>
+          </section>
+        </aside>
+
+        <!-- RIGHT COLUMN -->
+        <article class="cv-right">
+          <!-- Header Area -->
+          <header class="right-header subpage">
+            <h1 class="cv-name-sub"><span class="editable" data-key="cv-name-p4" contenteditable="true">TRƯƠNG VĂN CẢNH</span></h1>
+            <p class="cv-title-sub"><span class="editable" data-key="cv-title-p4" contenteditable="true">PROJECTS (3 / 3)</span></p>
+          </header>
+
+          <div class="right-body">
+            <!-- Projects Section -->
+            <section class="right-section">
+              <div class="timeline editable-container" data-key="projects-timeline-p4">
+                
+                <!-- Project 6: BSMT / RT -->
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-header">
+                      <h3 class="job-company editable" contenteditable="true">BSMT / RT</h3>
+                      <span class="job-date editable" contenteditable="true">APR 2021 - APR 2022</span>
+                    </div>
+                    <p class="job-role editable" contenteditable="true">Software Developer</p>
+                    
+                    <div class="project-details" style="font-size: 9pt; margin: 4px 0; color: var(--text-secondary);">
+                      <strong>Client:</strong> <span class="editable" contenteditable="true">DELL</span> | 
+                      <strong>Team Size:</strong> <span class="editable" contenteditable="true">20+</span>
+                    </div>
+                    
+                    <p class="project-description" style="font-size: 9.5pt; margin-bottom: 5px; text-align: justify;">
+                      <strong>Description:</strong> <span class="editable" contenteditable="true">Products are developed to give tools that clients can manage their resources and business finance (OPEX, CAPEX, etc.).</span>
+                    </p>
+                    
+                    <p class="project-tech" style="font-size: 9.5pt; margin-bottom: 6px;">
+                      <strong>Technologies:</strong> <span class="editable" contenteditable="true">ASP.NET Core MVC, SQL Service, Azure SQL Server</span>
+                    </p>
+                    
+                    <strong>Responsibilities:</strong>
+                    <ul class="job-desc" style="padding-left: 15px; margin-top: 2px;">
+                      <li class="editable" contenteditable="true">Implement new features, write unit tests, and fix bugs.</li>
+                      <li class="editable" contenteditable="true">Design database schema, create stored procedures.</li>
+                    </ul>
+                    <button class="add-responsibility-btn" style="font-size: 8pt; background: transparent; border: 1px dashed var(--border-color); padding: 2px 6px; margin-top: 4px; cursor: pointer; border-radius: 3px;">+ Add Responsibility</button>
+                  </div>
+                  <button class="delete-item-btn" title="Delete project">×</button>
+                </div>
+
+                <!-- Project 7: Lending Management System -->
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-header">
+                      <h3 class="job-company editable" contenteditable="true">LENDING MANAGEMENT SYSTEM (LMS)</h3>
+                      <span class="job-date editable" contenteditable="true">JUL 2019 - APR 2021</span>
+                    </div>
+                    <p class="job-role editable" contenteditable="true">Software Developer</p>
+                    
+                    <div class="project-details" style="font-size: 9pt; margin: 4px 0; color: var(--text-secondary);">
+                      <strong>Client:</strong> <span class="editable" contenteditable="true">USA</span> | 
+                      <strong>Team Size:</strong> <span class="editable" contenteditable="true">30+</span>
+                    </div>
+                    
+                    <p class="project-description" style="font-size: 9.5pt; margin-bottom: 5px; text-align: justify;">
+                      <strong>Description:</strong> <span class="editable" contenteditable="true">A multi-tenant system allowing lenders to manage their customers, including customers' info, loans and payment information.</span>
+                    </p>
+                    
+                    <p class="project-tech" style="font-size: 9.5pt; margin-bottom: 6px;">
+                      <strong>Technologies:</strong> <span class="editable" contenteditable="true">Angular 7, ASP.NET Core, SSIS</span>
+                    </p>
+                    
+                    <strong>Responsibilities:</strong>
+                    <ul class="job-desc" style="padding-left: 15px; margin-top: 2px;">
+                      <li class="editable" contenteditable="true">Meet with clients to capture requirements and business ideas, analyze them, and propose technical solutions.</li>
+                      <li class="editable" contenteditable="true">Implement new features, maintain existing system, build SQL scripts to migrate data, and build SSIS pipelines.</li>
+                      <li class="editable" contenteditable="true">Mentor and assign tasks to new members.</li>
+                    </ul>
+                    <button class="add-responsibility-btn" style="font-size: 8pt; background: transparent; border: 1px dashed var(--border-color); padding: 2px 6px; margin-top: 4px; cursor: pointer; border-radius: 3px;">+ Add Responsibility</button>
+                  </div>
+                  <button class="delete-item-btn" title="Delete project">×</button>
+                </div>
+
+                <!-- Project 8: Let's Toeic Together -->
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-header">
+                      <h3 class="job-company editable" contenteditable="true">LET’S TOEIC TOGETHER</h3>
+                      <span class="job-date editable" contenteditable="true">JAN 2019 - MAY 2019</span>
+                    </div>
+                    <p class="job-role editable" contenteditable="true">.NET Developer</p>
+                    
+                    <div class="project-details" style="font-size: 9pt; margin: 4px 0; color: var(--text-secondary);">
+                      <strong>Client:</strong> <span class="editable" contenteditable="true">Senior Project</span> | 
+                      <strong>Team Size:</strong> <span class="editable" contenteditable="true">3+</span>
+                    </div>
+                    
+                    <p class="project-description" style="font-size: 9.5pt; margin-bottom: 5px; text-align: justify;">
+                      <strong>Description:</strong> <span class="editable" contenteditable="true">A system allowing users to take TOEIC exams by creating a group and inviting their friends.</span>
+                    </p>
+                    
+                    <p class="project-tech" style="font-size: 9.5pt; margin-bottom: 6px;">
+                      <strong>Technologies:</strong> <span class="editable" contenteditable="true">ASP.NET Core 2.5</span>
+                    </p>
+                    
+                    <strong>Responsibilities:</strong>
+                    <ul class="job-desc" style="padding-left: 15px; margin-top: 2px;">
+                      <li class="editable" contenteditable="true">Build API, write unit tests, and design schema.</li>
+                    </ul>
+                    <button class="add-responsibility-btn" style="font-size: 8pt; background: transparent; border: 1px dashed var(--border-color); padding: 2px 6px; margin-top: 4px; cursor: pointer; border-radius: 3px;">+ Add Responsibility</button>
+                  </div>
+                  <button class="delete-item-btn" title="Delete project">×</button>
+                </div>
+
+              </div>
+              <button class="add-item-btn" data-target="projects-timeline-p4">+ Add Project</button>
+            </section>
+          </div>
+        </article>
+      </div>
+
+    </main>
+
+    <!-- Save Notification Toast -->
+    <div class="toast" id="toast">Saved changes to browser!</div>
+
+    <!-- Instructions Overlay for Print -->
+    <div class="print-instruction-modal" id="print-modal">
+      <div class="modal-content">
+        <h3>How to Save as high-quality PDF:</h3>
+        <ol>
+          <li>In the Print dialog, set the <strong>Destination</strong> to <strong>Save as PDF</strong>.</li>
+          <li>Set <strong>Paper size</strong> to <strong>A4</strong>.</li>
+          <li>Under <strong>More Settings</strong>, set <strong>Margins</strong> to <strong>None</strong> or <strong>Default</strong>.</li>
+          <li>Make sure <strong>Background graphics</strong> is <strong>enabled</strong> (crucial for maintaining colors).</li>
+          <li>Click <strong>Save</strong>.</li>
+        </ol>
+        <button id="modal-close" class="btn btn-primary">Got it, open Print</button>
+      </div>
+    </div>
+
+    <!-- Script Entry -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
