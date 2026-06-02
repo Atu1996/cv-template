@@ -4,13 +4,20 @@
 
 :root {
   /* Colors */
-  --left-bg-color: #d1d7dc;        /* Light blue-grey background */
-  --right-bg-color: #ffffff;       /* Pure white right column */
-  --header-bg-color: #3b4859;      /* Deep navy/blue-grey header */
-  --text-primary: #2e3d49;         /* Dark navy for main headings & texts */
-  --text-secondary: #586875;       /* Medium grey for body text & subtitles */
-  --text-muted: #7f8e9c;          /* Light grey for dates & meta info */
-  --border-color: #707e8c;         /* Color for horizontal lines */
+  --left-bg-color: #d1d7dc;
+  /* Light blue-grey background */
+  --right-bg-color: #ffffff;
+  /* Pure white right column */
+  --header-bg-color: #3b4859;
+  /* Deep navy/blue-grey header */
+  --text-primary: #2e3d49;
+  /* Dark navy for main headings & texts */
+  --text-secondary: #586875;
+  /* Medium grey for body text & subtitles */
+  --text-muted: #7f8e9c;
+  /* Light grey for dates & meta info */
+  --border-color: #707e8c;
+  /* Color for horizontal lines */
   --accent-color: #3b4859;
 
   /* UI Theme Colors (Control Bar) */
@@ -20,11 +27,11 @@
   --ui-primary-hover: #2d3744;
   --ui-text: #1f2937;
   --ui-border: rgba(229, 231, 235, 0.8);
-  
+
   /* Fonts */
   --font-headings: 'Montserrat', sans-serif;
   --font-body: 'Outfit', sans-serif;
-  
+
   /* Printing A4 Bounds */
   --cv-width: 210mm;
   --cv-height: 297mm;
@@ -41,7 +48,8 @@ body {
   background-color: #f0f2f5;
   color: var(--text-primary);
   line-height: 1.5;
-  font-size: 10.5pt; /* Standard print size */
+  font-size: 10.5pt;
+  /* Standard print size */
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -232,7 +240,8 @@ body {
 }
 
 .cv-left.subpage {
-  padding-top: 130px; /* Align content with right body under subpage header */
+  padding-top: 40px;
+  /* Align content with right body under subpage header */
 }
 
 /* Profile Picture Container */
@@ -357,14 +366,16 @@ body {
 }
 
 /* Skills & Languages Lists */
-.skills-list, .languages-list {
+.skills-list,
+.languages-list {
   display: flex;
   flex-direction: column;
   gap: 6px;
   padding-left: 15px;
 }
 
-.skills-list li, .languages-list li {
+.skills-list li,
+.languages-list li {
   font-size: 9.5pt;
   font-weight: 500;
 }
@@ -389,7 +400,8 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  min-height: 155px; /* Alignment with profile photo */
+  min-height: 155px;
+  /* Alignment with profile photo */
   gap: 6px;
 }
 
@@ -402,7 +414,7 @@ body {
 
 .cv-name {
   font-family: var(--font-headings);
-  font-size: 2.3rem;
+  font-size: 2.0rem;
   font-weight: 800;
   letter-spacing: 4px;
   line-height: 1.1;
@@ -595,7 +607,7 @@ body.edit-mode-active .editable:focus {
   color: white;
   padding: 12px 24px;
   border-radius: 8px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
   transform: translateY(100px);
   opacity: 0;
   transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -637,7 +649,7 @@ body.edit-mode-active .editable:focus {
   border-radius: 12px;
   max-width: 500px;
   width: 90%;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -678,55 +690,55 @@ body.edit-mode-active .editable:focus {
     align-items: stretch;
     text-align: center;
   }
-  
+
   .control-brand {
     flex-direction: column;
     gap: 4px;
   }
-  
+
   .control-actions {
     justify-content: center;
   }
-  
+
   .app-container {
     padding: 10px 0;
   }
-  
+
   .cv-paper {
     width: 100vw;
     height: auto;
     grid-template-columns: 1fr;
     box-shadow: none;
   }
-  
+
   .cv-left {
     padding: 30px 20px;
   }
-  
+
   .cv-left.subpage {
     padding-top: 20px;
   }
-  
+
   .cv-right {
     padding: 0;
   }
-  
+
   .right-header {
     padding: 30px 20px;
     align-items: center;
     text-align: center;
   }
-  
+
   .right-header.subpage {
     height: auto;
     min-height: auto;
     padding: 25px 20px;
   }
-  
+
   .right-body {
     padding: 30px 20px;
   }
-  
+
   .timeline::before {
     left: 4px;
   }
@@ -778,7 +790,7 @@ body.edit-mode-active .add-item-btn {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
   z-index: 10;
   transition: transform 0.2s ease;
 }
@@ -795,19 +807,20 @@ body.edit-mode-active .skills-list li,
 body.edit-mode-active .timeline-item,
 body.edit-mode-active .skill-category {
   position: relative;
-  padding-right: 18px; /* Safe padding for delete button */
+  padding-right: 18px;
+  /* Safe padding for delete button */
 }
 
 body.edit-mode-active .contact-list li:hover .delete-item-btn,
 body.edit-mode-active .education-container .edu-item:hover .delete-item-btn,
 body.edit-mode-active .skills-list li:hover .delete-item-btn,
 body.edit-mode-active .timeline-item:hover .delete-item-btn,
-body.edit-mode-active .skill-category:hover > .delete-item-btn {
+body.edit-mode-active .skill-category:hover>.delete-item-btn {
   display: inline-flex;
 }
 
 /* Category delete button relative layout override */
-body.edit-mode-active .skill-category > .delete-item-btn {
+body.edit-mode-active .skill-category>.delete-item-btn {
   position: relative;
   top: 0;
   right: 0;
@@ -816,7 +829,8 @@ body.edit-mode-active .skill-category > .delete-item-btn {
 
 
 /* Add Sub-item button (Technical skills) */
-.add-subitem-btn, .add-responsibility-btn {
+.add-subitem-btn,
+.add-responsibility-btn {
   display: none;
 }
 
@@ -842,7 +856,7 @@ body.edit-mode-active .add-responsibility-btn {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
   z-index: 10;
   transition: transform 0.2s ease;
 }
@@ -857,8 +871,8 @@ body.edit-mode-active section.right-section {
   position: relative;
 }
 
-body.edit-mode-active section.left-section:hover > .delete-section-btn,
-body.edit-mode-active section.right-section:hover > .delete-section-btn {
+body.edit-mode-active section.left-section:hover>.delete-section-btn,
+body.edit-mode-active section.right-section:hover>.delete-section-btn {
   display: inline-flex;
 }
 
@@ -867,8 +881,15 @@ body.edit-mode-active section.right-section:hover > .delete-section-btn {
    ========================================================================== */
 
 @media print {
+
+  @page {
+    margin: 0;
+    size: A4;
+  }
+
   /* Force exact A4 sizes and layout */
-  html, body {
+  html,
+  body {
     width: var(--cv-width) !important;
     height: auto !important;
     background: #ffffff !important;
@@ -876,16 +897,18 @@ body.edit-mode-active section.right-section:hover > .delete-section-btn {
     margin: 0 !important;
     padding: 0 !important;
     overflow: visible !important;
-    -webkit-print-color-adjust: exact !important; /* Force browser to print background colors */
+    -webkit-print-color-adjust: exact !important;
+    /* Force browser to print background colors */
     print-color-adjust: exact !important;
   }
-  
+
   .control-bar,
   .toast,
   .print-instruction-modal {
-    display: none !important; /* Hide UI */
+    display: none !important;
+    /* Hide UI */
   }
-  
+
   .app-container {
     padding: 0 !important;
     margin: 0 !important;
@@ -894,11 +917,12 @@ body.edit-mode-active section.right-section:hover > .delete-section-btn {
     overflow: visible !important;
     display: block !important;
   }
-  
+
   .cv-paper {
     width: var(--cv-width) !important;
     height: var(--cv-height) !important;
-    grid-template-columns: 35% 65% !important; /* Always 2 columns on print */
+    grid-template-columns: 35% 65% !important;
+    /* Always 2 columns on print */
     margin: 0 !important;
     border: none !important;
     box-shadow: none !important;
@@ -906,23 +930,23 @@ body.edit-mode-active section.right-section:hover > .delete-section-btn {
     page-break-after: always !important;
     break-after: page !important;
   }
-  
+
   .cv-paper:last-child {
     page-break-after: avoid !important;
     break-after: avoid !important;
   }
-  
+
   /* Disable edit hover highlights and cursor styles */
   .editable {
     outline: none !important;
     background: transparent !important;
   }
-  
+
   .profile-avatar {
     cursor: default !important;
     border: 4px solid #ffffff !important;
   }
-  
+
   .avatar-overlay {
     display: none !important;
   }
